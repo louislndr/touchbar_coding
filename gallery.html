@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>ClaudeBar animations</title>
+<style>
+  :root { --bg: #171717; --text: #fff; --dim: #999; --line: #5a5a5a; --accent: #d77757; }
+  body.codex { --accent: #dadde6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; }
+  header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 14px 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  h1 { font-size: 15px; margin: 0; } header p { margin: 0; color: var(--dim); } #levels { flex: 1; font-size: 12px; }
+  button { font: inherit; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 5px; padding: 4px 14px; cursor: pointer; }
+  button[aria-pressed=true] { background: var(--text); color: var(--bg); font-weight: bold; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main { padding: 8px 24px 60px; max-width: 1300px; margin: auto; }
+  h2 { font-size: 13px; margin: 32px 0 12px; } h2::before { content: "\273B  "; color: var(--accent); }
+  .codex h2::before { content: "\2022  "; } h2 span { color: var(--dim); font-weight: normal; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 12px; }
+  figure { margin: 0; padding: 14px 8px 10px; border: 1px solid #333; border-radius: 5px; text-align: center; }
+  figure { border-color: color-mix(in srgb, var(--r, #333) 55%, #171717); } figcaption b { display: block; font-weight: normal; color: var(--r); }
+  .uncommon { --r: #4eba65; } .rare { --r: #6cb6ff; } .epic { --r: #b48cff; } .legendary { --r: #ffc107; box-shadow: 0 0 18px #ffc10726; }
+  .legendary { --r: #ffc107; } .mythic { --r: #ff5f87; box-shadow: 0 0 18px #ff5f8730; } .secret { --r: #5fe8dc; box-shadow: 0 0 22px #5fe8dc40; }
+  .ultimate { --r: #fff; box-shadow: 0 0 26px #ffffff50; }
+  #levels span { color: var(--r); margin-right: 14px; white-space: nowrap; box-shadow: none; }
+  img { width: 192px; height: 90px; image-rendering: pixelated; } figcaption { color: var(--dim); margin-top: 6px; font-size: 12px; }
+</style>
+<header><h1>ClaudeBar animations</h1><p id="count"></p><p id="levels"><span class="uncommon">uncommon 1 in 4</span><span class="rare">rare 1 in 20</span><span class="epic">epic 1 in 75</span><span class="legendary">legendary 1 in 300</span><span class="mythic">mythic 1 in 1,000</span><span class="secret">secret 1 in 3,000</span><span class="ultimate">ultimate 1 in 10,000</span></p>
+  <button id="claude" aria-pressed="true">Claude</button><button id="codex" aria-pressed="false">Codex</button></header>
+<main id="main"></main>
+<script>
+  let list = []
+  const fresh = Date.now()      // file names are reused, so never show saved pictures
+  function draw(agent) {
+    document.body.className = agent
+    for (const b of ["claude", "codex"]) document.getElementById(b).setAttribute("aria-pressed", b === agent)
+    document.getElementById("main").replaceChildren(...list.flatMap((g, i) => {
+      const h = document.createElement("h2"), when = document.createElement("span"), row = document.createElement("div")
+      h.textContent = g.title + " "; when.textContent = g.when + " \u00b7 " + g.scenes.length; h.append(when); row.className = "row"
+      row.append(...g.scenes.map((s, k) => {
+        const f = document.createElement("figure"), img = new Image(), c = document.createElement("figcaption")
+        img.src = `${agent}-${i}-${k}.png?v=${fresh}`; img.alt = s.name; c.textContent = s.name; f.className = s.rarity
+        if (s.rarity !== "common") { const b = document.createElement("b"); b.textContent = s.rarity; c.append(b) }
+        f.append(img, c); return f
+      }))
+      return [h, row]
+    }))
+  }
+  for (const b of ["claude", "codex"]) document.getElementById(b).onclick = () => draw(b)
+  fetch("scenes.json", { cache: "no-store" }).then(r => r.json()).then(l => {
+    list = l; const n = new Set(l.flatMap(g => g.scenes.map(s => s.name))).size
+    document.getElementById("count").textContent = `${n} different scenes in ${l.length} situations`; draw("claude")
+  })
+</script>
+</html>
