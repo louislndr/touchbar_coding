@@ -787,7 +787,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func setupMenu() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.imagePosition = .imageLeading
-        statusItem.button?.image = NSImage(systemSymbolName: "sparkle", accessibilityDescription: "ClaudeBar")
+        statusItem.button?.image = NSImage(systemSymbolName: "sparkle", accessibilityDescription: "Touch Bar Coding")
         let m = NSMenu(); m.delegate = self
         for i in [infoItem, accessItem, .separator(), onItem, everyItem, fullItem, .separator()] { i.target = i.action == nil ? nil : self; m.addItem(i) }
         m.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))

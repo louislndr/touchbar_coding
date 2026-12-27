@@ -1,4 +1,4 @@
-# ClaudeBar
+# Touch Bar Coding
 
 A Touch Bar for Claude Code and Codex that looks like your terminal. See what every agent is doing, answer
 its questions and check your usage limits, even while you're in another app.
@@ -21,9 +21,9 @@ You need a MacBook Pro with a Touch Bar, Terminal.app, and Xcode's command line 
     ./install.sh      # build, install in ~/Applications, connect to Claude Code
     ./uninstall.sh    # undo all of it
 
-Then allow ClaudeBar in **System Settings > Privacy & Security > Accessibility** and restart Claude Code.
-Codex needs no setup. After a rebuild, macOS may ask for this again: remove ClaudeBar from the list and add
-it back.
+Then allow Touch Bar Coding in **System Settings > Privacy & Security > Accessibility** and restart Claude Code.
+Codex needs no setup. After a rebuild, macOS may ask for this again: remove Touch Bar Coding from the list and add
+it back. It may be listed as ClaudeBar, its old name, which the files inside still use.
 
 ## One agent
 
@@ -78,7 +78,7 @@ Tap it to switch between one agent and all of them.
 In Terminal, the single view follows the tab in front. In other apps, it shows the agent that needs you, or else
 the one that's working. The highlighted answer is sent in the background. Other answers can switch to Terminal for
 a moment and bring you back. Music and Spotify keep their own Touch Bar until an agent needs you. To only see
-ClaudeBar in Terminal, turn off *Show in Every App* in the menu bar icon.
+Touch Bar Coding in Terminal, turn off *Show in Every App* in the menu bar icon.
 
 ## Good to know
 
@@ -87,7 +87,7 @@ ClaudeBar in Terminal, turn off *Show in Every App* in the menu bar icon.
   sent. If you were typing when a prompt came up, your text is stashed first (⌃S).
 - Commands that match common risky patterns (`rm -rf`, `sudo`, force push...) get a warning. It's a hint, not a
   safety check: always read the command.
-- The bar has its own esc key, because it covers the system one. It stays hidden until ClaudeBar has
+- The bar has its own esc key, because it covers the system one. It stays hidden until Touch Bar Coding has
   Accessibility access, so you never lose Esc.
 - Works with Terminal.app only. It uses private Touch Bar APIs, so a macOS update could break it.
 

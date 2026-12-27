@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Disconnects ClaudeBar from Claude Code and Codex, and removes the app.
+# Disconnects Touch Bar Coding from Claude Code and Codex, and removes the app.
 set -e
 cd "$(dirname "$0")"
 python3 hooks.py remove claude -
